@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhythm & Pitch — Vocal Pitch Drill</title>
+  <meta name="description" content="ボーカリストのための音感強化コール＆レスポンスドリル。弱点音程を暴き出す。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Zen+Kurenaido&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #06060a;
+      --bg-card: #0e0e18;
+      --cyan: #00fff2;
+      --magenta: #ff00ff;
+      --green: #00d1b2;
+      --red: #ff3366;
+      --yellow: #ffd600;
+      --white: #e0e0e0;
+      --dim: #555570;
+      --border: #1a1a2e;
+    }
+
+    body {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Zen Kurenaido', sans-serif;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    /* ===== PHONE FRAME ===== */
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      border: 2px solid var(--border);
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 0 30px rgba(0, 255, 242, 0.12),
+        0 0 60px rgba(255, 0, 255, 0.08),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== SCANLINES ===== */
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.06) 2px,
+          rgba(0, 0, 0, 0.06) 4px);
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ===== GRID BG ===== */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 255, 242, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 242, 0.025) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== PHASE SYSTEM ===== */
+    .phase {
+      display: none;
+    }
+
+    .phase.active {
+      display: flex;
+    }
+
+    .phase {
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 40px 24px;
+    }
+
+    /* ===== S01: TITLE ===== */
+    #phase-title.active {
+      display: flex;
+    }
+
+    .title-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .title-logo .rhythm {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 255, 242, 0.6);
+    }
+
+    .title-logo .ampersand {
+      color: var(--dim);
+      margin: 0 4px;
+      font-size: 22px;
+    }
+
+    .title-logo .pitch {
+      color: var(--magenta);
+      text-shadow: 0 0 12px rgba(255, 0, 255, 0.6);
+    }
+
+    /* Glitch */
+    .title-logo::before,
+    .title-logo::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .title-logo::before {
+      color: var(--magenta);
+      animation: glitch1 4s infinite linear alternate-reverse;
+      clip-path: inset(0 0 80% 0);
+      text-shadow: -2px 0 var(--magenta);
+    }
+
+    .title-logo::after {
+      color: var(--cyan);
+      animation: glitch2 3.5s infinite linear alternate-reverse;
+      clip-path: inset(80% 0 0 0);
+      text-shadow: 2px 0 var(--cyan);
+    }
+
+    @keyframes glitch1 {
+
+      0%,
+      92% {
+        clip-path: inset(0 0 90% 0);
+        transform: translate(0);
+      }
+
+      93% {
+        clip-path: inset(15% 0 55% 0);
+        transform: translate(-3px, 1px);
+      }
+
+      95% {
+        clip-path: inset(45% 0 25% 0);
+        transform: translate(3px, -1px);
+      }
+
+      97% {
+        clip-path: inset(60% 0 15% 0);
+        transform: translate(-2px, 0);
+      }
+
+      100% {
+        clip-path: inset(0 0 90% 0);
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitch2 {
+
+      0%,
+      90% {
+        clip-path: inset(90% 0 0 0);
+        transform: translate(0);
+      }
+
+      91% {
+        clip-path: inset(50% 0 20% 0);
+        transform: translate(2px, -1px);
+      }
+
+      94% {
+        clip-path: inset(20% 0 60% 0);
+        transform: translate(-3px, 1px);
+      }
+
+      96% {
+        clip-path: inset(70% 0 5% 0);
+        transform: translate(2px, 0);
+      }
+
+      100% {
+        clip-path: inset(90% 0 0 0);
+        transform: translate(0);
+      }
+    }
+
+    .subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 32px;
+    }
+
+    .catchcopy {
+      text-align: center;
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 48px;
+      padding: 12px 16px;
+      border-left: 2px solid var(--magenta);
+      border-right: 2px solid var(--cyan);
+      background: linear-gradient(90deg, rgba(255, 0, 255, 0.04), transparent, rgba(0, 255, 242, 0.04));
+      line-height: 1.7;
+    }
+
+    .start-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--bg);
+      background: var(--cyan);
+      border: none;
+      padding: 16px 48px;
+      cursor: pointer;
+      position: relative;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(0, 255, 242, 0.4), 0 0 60px rgba(0, 255, 242, 0.15);
+      animation: pulse-glow 2s ease-in-out infinite;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 242, 0.6), 0 0 80px rgba(0, 255, 242, 0.25);
+    }
+
+    .start-btn:active {
+      transform: scale(0.97);
+    }
+
+    .start-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+      animation: none;
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(0, 255, 242, 0.4), 0 0 60px rgba(0, 255, 242, 0.15);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(0, 255, 242, 0.6), 0 0 80px rgba(0, 255, 242, 0.3);
+      }
+    }
+
+    .history-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--dim);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 8px 20px;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .history-btn:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* ===== S02: DRILL ===== */
+    #phase-drill.active {
+      display: flex;
+    }
+
+    #phase-drill {
+      justify-content: flex-start;
+      padding-top: 60px;
+    }
+
+    .drill-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 8px;
+    }
+
+    .progress-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--dim);
+      letter-spacing: 2px;
+    }
+
+    .progress-text .current {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Metronome bar */
+    .metronome-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metronome-dot {
+      position: absolute;
+      top: -2px;
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--cyan);
+      left: 0;
+      transition: left 0.15s linear;
+    }
+
+    /* Phase indicator */
+    .drill-phase-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-align: center;
+      margin-bottom: 20px;
+      min-height: 50px;
+      transition: color 0.2s;
+    }
+
+    .drill-phase-label.listen {
+      color: var(--cyan);
+      text-shadow: 0 0 20px rgba(0, 255, 242, 0.5);
+    }
+
+    .drill-phase-label.sing {
+      color: var(--green);
+      text-shadow: 0 0 20px rgba(0, 209, 178, 0.5);
+    }
+
+    .drill-phase-label.countdown {
+      color: var(--yellow);
+      text-shadow: 0 0 20px rgba(255, 214, 0, 0.4);
+      font-size: 72px;
+    }
+
+    .drill-interval-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      color: var(--dim);
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 40px;
+      min-height: 20px;
+    }
+
+    /* Feedback flash */
+    .feedback-flash {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+      min-height: 30px;
+      margin-bottom: 32px;
+    }
+
+    .feedback-flash.perfect {
+      color: var(--green);
+      text-shadow: 0 0 14px rgba(0, 209, 178, 0.6);
+    }
+
+    .feedback-flash.flat {
+      color: var(--magenta);
+      text-shadow: 0 0 14px rgba(255, 0, 255, 0.6);
+    }
+
+    .feedback-flash.sharp {
+      color: var(--red);
+      text-shadow: 0 0 14px rgba(255, 51, 102, 0.6);
+    }
+
+    .feedback-flash.miss {
+      color: var(--dim);
+    }
+
+    /* ===== PITCH BAR ===== */
+    .pitch-bar-container {
+      display: none;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .pitch-bar-container.visible {
+      display: block;
+    }
+
+    .pitch-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      background: rgba(14, 14, 24, 0.8);
+    }
+
+    .pitch-row {
+      display: flex;
+      align-items: center;
+      height: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.15s;
+    }
+
+    .pitch-row:last-child {
+      border-bottom: none;
+    }
+
+    .pitch-row.is-sharp-key {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pitch-row.is-root {
+      border-left: 3px solid var(--cyan);
+      background: rgba(0, 255, 242, 0.06);
+    }
+
+    .pitch-row.is-target {
+      border-left: 3px solid var(--green);
+      background: rgba(0, 209, 178, 0.12);
+    }
+
+    .pitch-row.is-target .pitch-label {
+      color: var(--green);
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(0, 209, 178, 0.5);
+    }
+
+    .pitch-row.is-root .pitch-label {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .pitch-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      width: 44px;
+      text-align: right;
+      padding-right: 8px;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+
+    .pitch-meter {
+      flex: 1;
+      height: 100%;
+      position: relative;
+    }
+
+    .pitch-meter-fill {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 0;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .pitch-row.is-root .pitch-meter-fill {
+      width: 40%;
+      background: linear-gradient(90deg, rgba(0, 255, 242, 0.3), transparent);
+    }
+
+    .pitch-row.is-target .pitch-meter-fill {
+      width: 70%;
+      background: linear-gradient(90deg, rgba(0, 209, 178, 0.5), transparent);
+    }
+
+    .pitch-bar-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--dim);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+    }
+
+    .legend-dot.root {
+      background: var(--cyan);
+    }
+
+    .legend-dot.target {
+      background: var(--green);
+    }
+
+
+
+    /* ===== S03: RESULT ===== */
+    #phase-result.active {
+      display: flex;
+    }
+
+    #phase-result {
+      justify-content: flex-start;
+      padding-top: 50px;
+      overflow-y: auto;
+    }
+
+    .result-score {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 30px rgba(0, 255, 242, 0.4);
+      margin-bottom: 4px;
+    }
+
+    .result-score-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--dim);
+      letter-spacing: 4px;
+      margin-bottom: 32px;
+    }
+
+    .result-section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .weakness-list {
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .weakness-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+    }
+
+    .weakness-item .interval-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .weakness-item .accuracy {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .accuracy.good {
+      color: var(--green);
+    }
+
+    .accuracy.warn {
+      color: var(--yellow);
+    }
+
+    .accuracy.bad {
+      color: var(--magenta);
+    }
+
+    .tendency-badge {
+      font-size: 12px;
+      padding: 2px 6px;
+      border: 1px solid;
+      margin-left: 8px;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .tendency-badge.flat-tendency {
+      color: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    .tendency-badge.sharp-tendency {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .result-summary-text {
+      width: 100%;
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      padding: 12px 16px;
+      border-left: 2px solid var(--magenta);
+      background: rgba(255, 0, 255, 0.04);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .retry-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--bg);
+      background: var(--cyan);
+      border: none;
+      padding: 14px 36px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 255, 242, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .retry-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .retry-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .home-btn,
+    .weakness-mode-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--dim);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .home-btn:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .weakness-mode-btn:hover {
+      color: var(--magenta);
+      border-color: var(--magenta);
+    }
+
+    /* ===== TOAST ===== */
+    #toast {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      color: var(--white);
+      font-size: 12px;
+      padding: 10px 20px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== LOADING OVERLAY ===== */
+    #loading-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 6, 10, 0.9);
+      z-index: 150;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #loading-overlay.active {
+      display: flex;
+    }
+
+    .loading-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      animation: blink-text 1s step-end infinite;
+    }
+
+    @keyframes blink-text {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ===== AMBIENT GLOW ===== */
+    .ambient-glow {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 120px;
+      background: radial-gradient(ellipse, rgba(0, 255, 242, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-ver {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      color: var(--dim);
+      letter-spacing: 2px;
+      z-index: 10;
+      opacity: 0.5;
+    }
+
+    /* ===== UTILITY ===== */
+    .fade-in {
+      animation: fadeSlideIn 0.5s ease-out both;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="phone-frame">
+    <div class="screen">
+      <div class="grid-bg"></div>
+      <div class="ambient-glow"></div>
+
+      <!-- ===== S01: TITLE ===== -->
+      <div id="phase-title" class="phase active">
+        <div class="title-logo" data-text="RHYTHM & PITCH">
+          <span class="rhythm">RHYTHM</span><span class="ampersand">&</span><span class="pitch">PITCH</span>
+        </div>
+        <div class="subtitle">VOCAL PITCH DRILL SYSTEM</div>
+        <div class="catchcopy">
+          君の弱点は、曲目ではなく<br>「音程の距離」に隠れている。
+        </div>
+        <button type="button" class="start-btn" id="btn-start" onclick="handleStart()">
+          <i class="fa-solid fa-play" style="margin-right:8px;font-size:14px;"></i>INITIATE
+        </button>
+        <button type="button" class="history-btn" id="btn-history" onclick="handleHistory()">
+          <i class="fa-solid fa-clock-rotate-left" style="margin-right:4px;"></i>HISTORY
+        </button>
+      </div>
+
+      <!-- ===== S02: DRILL ===== -->
+      <div id="phase-drill" class="phase">
+        <div class="drill-header">
+          <span class="progress-text">ROUND <span class="current" id="drill-round">1</span>/5</span>
+          <span class="progress-text" id="drill-bpm">BPM 80</span>
+        </div>
+        <div class="metronome-bar">
+          <div class="metronome-dot" id="metronome-dot"></div>
+        </div>
+        <div class="drill-phase-label" id="drill-phase-label">—</div>
+        <div class="drill-interval-name" id="drill-interval-name"></div>
+        <div class="feedback-flash" id="feedback-flash"></div>
+        <div class="pitch-bar-container" id="pitch-bar-container">
+          <div class="pitch-bar" id="pitch-bar"></div>
+          <div class="pitch-bar-legend">
+            <div class="legend-item">
+              <div class="legend-dot root"></div>ROOT
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot target"></div>TARGET
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== S03: RESULT ===== -->
+    <div id="phase-result" class="phase">
+      <div class="result-score" id="result-score">0</div>
+      <div class="result-score-label">TOTAL SCORE</div>
+      <div class="result-section-title">// WEAKNESS ANALYSIS</div>
+      <div class="weakness-list" id="weakness-list"></div>
+      <div class="result-summary-text" id="result-summary"></div>
+      <div class="result-actions">
+        <button type="button" class="retry-btn" id="btn-retry" onclick="handleRetry()">
+          <i class="fa-solid fa-rotate-right" style="margin-right:6px;"></i>RETRY
+        </button>
+        <button type="button" class="home-btn" onclick="handleHome()">
+          <i class="fa-solid fa-house" style="margin-right:4px;"></i>HOME
+        </button>
+        <button type="button" class="weakness-mode-btn" onclick="handleWeaknessMode()">
+          <i class="fa-solid fa-crosshairs" style="margin-right:4px;"></i>WEAKNESS DRILL
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loading-overlay">
+      <div class="loading-text">ANALYZING...</div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast"></div>
+
+    <!-- ===== SCANLINES ===== -->
+    <div class="scanlines"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer-ver">R&P v0.1</div>
+  </div>
+  </div>
+
+  <script>
+    /* ===== CONFIG ===== */
+    const STORAGE_KEY = 'rhythm_pitch_app_v0';
+    const TOTAL_ROUNDS = 5;
+    const POINTS_PER_ROUND = 20;
+    const BPM = 80;
+    const BEAT_MS = (60 / BPM) * 1000; // ms per beat
+    const BEATS_PER_BAR = 4;
+    const BARS_PER_TURN = 2;
+    const TURN_MS = BEAT_MS * BEATS_PER_BAR * BARS_PER_TURN; // 2 bars
+
+    // 全音名定義（F3〜C5: Down系も含む広い範囲）
+    const ALL_NOTES = ['F3', 'F#3', 'G3', 'G#3', 'A3', 'A#3', 'B3', 'C4', 'C#4', 'D4', 'D#4', 'E4', 'F4', 'F#4', 'G4', 'G#4', 'A4', 'A#4', 'B4', 'C5'];
+    const ROOT_NOTE = 'C4'; // 基準音
+
+    // 音程定義: name, semitones (基準音からの半音数)
+    const INTERVAL_DEFS = [
+      { name: 'Major 2nd Up', semitones: 2 },
+      { name: 'Major 3rd Up', semitones: 4 },
+      { name: 'Perfect 4th Up', semitones: 5 },
+      { name: 'Perfect 5th Up', semitones: 7 },
+      { name: 'Minor 3rd Up', semitones: 3 },
+      { name: 'Major 2nd Down', semitones: -2 },
+      { name: 'Major 3rd Down', semitones: -4 },
+      { name: 'Perfect 4th Down', semitones: -5 },
+      { name: 'Minor 3rd Down', semitones: -3 },
+      { name: 'Perfect 5th Down', semitones: -7 }
+    ];
+
+    const INTERVALS = INTERVAL_DEFS.map(d => d.name);
+
+    function getTargetNote(intervalName) {
+      const def = INTERVAL_DEFS.find(d => d.name === intervalName);
+      if (!def) return null;
+      const rootIdx = ALL_NOTES.indexOf(ROOT_NOTE);
+      const targetIdx = rootIdx + def.semitones;
+      if (targetIdx >= 0 && targetIdx < ALL_NOTES.length) return ALL_NOTES[targetIdx];
+      return null;
+    }
+
+    // 表示する音域を取得（基準音とターゲット音を含む13音のスライス）
+    function getDisplayRange(targetNote) {
+      const rootIdx = ALL_NOTES.indexOf(ROOT_NOTE);
+      const targetIdx = targetNote ? ALL_NOTES.indexOf(targetNote) : rootIdx;
+      const low = Math.min(rootIdx, targetIdx);
+      const high = Math.max(rootIdx, targetIdx);
+      // 中央寄せで13音を表示
+      const mid = Math.floor((low + high) / 2);
+      let start = mid - 6;
+      if (start < 0) start = 0;
+      if (start + 13 > ALL_NOTES.length) start = ALL_NOTES.length - 13;
+      return ALL_NOTES.slice(start, start + 13);
+    }
+
+    /* ===== STATE ===== */
+    const state = {
+      currentPhase: 'title',
+      round: 0,
+      drillSubPhase: null, // 'countdown' | 'listen' | 'sing'
+      sessionDetails: [],
+      currentInterval: null,
+      metronomeTimerId: null,
+      metronomeBeat: 0,
+      turnTimerId: null,
+      countdownVal: 0
+    };
+
+    /* ===== STORAGE ===== */
+    const load = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"sessions":[]}');
+    const save = (data) => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    /* ===== PHASE SWITCHING ===== */
+    function switchPhase(phaseName) {
+      document.querySelectorAll('.phase').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`phase-${phaseName}`);
+      if (target) {
+        target.classList.add('active');
+        state.currentPhase = phaseName;
+      }
+    }
+
+    /* ===== TOAST ===== */
+    function showToast(message, duration = 2000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), duration);
+    }
+
+    /* ===== METRONOME ===== */
+    function startMetronome() {
+      stopMetronome();
+      state.metronomeBeat = 0;
+      const dot = document.getElementById('metronome-dot');
+      const totalBeats = BEATS_PER_BAR * BARS_PER_TURN * 2; // full cycle L+R
+
+      state.metronomeTimerId = setInterval(() => {
+        if (state.currentPhase !== 'drill') { stopMetronome(); return; }
+        state.metronomeBeat++;
+        const pct = ((state.metronomeBeat % (totalBeats)) / totalBeats) * 100;
+        dot.style.left = pct + '%';
+      }, BEAT_MS / 2);
+    }
+
+    function stopMetronome() {
+      if (state.metronomeTimerId) {
+        clearInterval(state.metronomeTimerId);
+        state.metronomeTimerId = null;
+      }
+    }
+
+    /* ===== S01 HANDLERS ===== */
+    function handleStart() {
+      const btn = document.getElementById('btn-start');
+      btn.disabled = true;
+      // Reset session state
+      state.round = 0;
+      state.sessionDetails = [];
+      switchPhase('drill');
+      startCountdown();
+    }
+
+    function handleHistory() {
+      const data = load();
+      if (!data.sessions || data.sessions.length === 0) {
+        showToast('まだデータがありません');
+      } else {
+        showToast('直近スコア: ' + data.sessions[data.sessions.length - 1].totalScore + 'pt');
+      }
+    }
+
+    /* ===== COUNTDOWN ===== */
+    function startCountdown() {
+      state.drillSubPhase = 'countdown';
+      state.countdownVal = 3;
+      const label = document.getElementById('drill-phase-label');
+      label.className = 'drill-phase-label countdown';
+      label.textContent = state.countdownVal;
+      document.getElementById('drill-interval-name').textContent = '';
+      document.getElementById('feedback-flash').textContent = '';
+
+
+      const countInterval = setInterval(() => {
+        if (state.currentPhase !== 'drill') { clearInterval(countInterval); return; }
+        state.countdownVal--;
+        if (state.countdownVal > 0) {
+          label.textContent = state.countdownVal;
+        } else {
+          clearInterval(countInterval);
+          label.textContent = '';
+          startMetronome();
+          nextRound();
+        }
+      }, 800);
+    }
+
+    /* ===== DRILL LOGIC ===== */
+    function nextRound() {
+      if (state.currentPhase !== 'drill') return;
+
+      state.round++;
+      if (state.round > TOTAL_ROUNDS) {
+        stopMetronome();
+        finishSession();
+        return;
+      }
+
+      // Pick random interval
+      state.currentInterval = INTERVALS[Math.floor(Math.random() * INTERVALS.length)];
+
+      // === 同期ポイント: ラウンド数字・LISTEN・メトロノームを同時に更新 ===
+      document.getElementById('drill-round').textContent = state.round;
+      resetMetronomeBar();
+      startListenPhase();
+    }
+
+    function resetMetronomeBar() {
+      // メトロノームドットを先頭に戻す
+      state.metronomeBeat = 0;
+      document.getElementById('metronome-dot').style.left = '0%';
+    }
+
+    function startListenPhase() {
+      if (state.currentPhase !== 'drill') return;
+      state.drillSubPhase = 'listen';
+
+      const label = document.getElementById('drill-phase-label');
+      label.className = 'drill-phase-label listen';
+      label.textContent = 'LISTEN';
+
+      document.getElementById('drill-interval-name').textContent = state.currentInterval;
+      document.getElementById('feedback-flash').textContent = '';
+
+      // ピッチバーを表示
+      renderPitchBar(state.currentInterval);
+
+      // After TURN_MS, switch to SING
+      state.turnTimerId = setTimeout(() => {
+        if (state.currentPhase !== 'drill' || state.drillSubPhase !== 'listen') return;
+        startSingPhase();
+      }, TURN_MS);
+    }
+
+    function startSingPhase() {
+      if (state.currentPhase !== 'drill') return;
+      state.drillSubPhase = 'sing';
+
+      const label = document.getElementById('drill-phase-label');
+      label.classList.remove('listen', 'countdown');
+      label.classList.add('sing');
+      label.textContent = 'SING!';
+
+      document.getElementById('feedback-flash').textContent = '';
+      // ピッチバーはSINGフェーズでも維持（ターゲット音のガイドとして）
+
+      // Auto-advance after 2 bars (声出し完了として次ラウンドへ)
+      state.turnTimerId = setTimeout(() => {
+        if (state.currentPhase !== 'drill' || state.drillSubPhase !== 'sing') return;
+        advanceSingDone();
+      }, TURN_MS);
+    }
+
+    function advanceSingDone() {
+      // Record round as completed (future: 実ピッチ判定結果に置換)
+      state.sessionDetails.push({
+        intervalName: state.currentInterval,
+        isCorrect: true,
+        tendency: 'perfect'
+      });
+
+      // ピッチバーを非表示
+      hidePitchBar();
+
+      // 即座に次ラウンドへ
+      nextRound();
+    }
+
+    /* ===== PITCH BAR ===== */
+    function renderPitchBar(intervalName) {
+      const container = document.getElementById('pitch-bar-container');
+      const bar = document.getElementById('pitch-bar');
+
+      // DOM構築（毎回作り直し）
+      while (bar.firstChild) bar.removeChild(bar.firstChild);
+
+      const targetNote = getTargetNote(intervalName);
+      const displayNotes = getDisplayRange(targetNote);
+
+      // 高い音が上に来るように逆順
+      for (let i = displayNotes.length - 1; i >= 0; i--) {
+        const note = displayNotes[i];
+        const row = document.createElement('div');
+        row.classList.add('pitch-row');
+
+        if (note.includes('#')) row.classList.add('is-sharp-key');
+        if (note === ROOT_NOTE) row.classList.add('is-root');
+        if (note === targetNote) row.classList.add('is-target');
+
+        const labelEl = document.createElement('div');
+        labelEl.classList.add('pitch-label');
+        labelEl.textContent = note;
+
+        const meterEl = document.createElement('div');
+        meterEl.classList.add('pitch-meter');
+
+        const fillEl = document.createElement('div');
+        fillEl.classList.add('pitch-meter-fill');
+        meterEl.appendChild(fillEl);
+
+        row.appendChild(labelEl);
+        row.appendChild(meterEl);
+        bar.appendChild(row);
+      }
+
+      container.classList.add('visible');
+    }
+
+    function hidePitchBar() {
+      document.getElementById('pitch-bar-container').classList.remove('visible');
+    }
+
+    /* ===== SESSION FINISH ===== */
+    function finishSession() {
+      // Show loading
+      document.getElementById('loading-overlay').classList.add('active');
+
+      setTimeout(() => {
+        if (state.currentPhase !== 'drill') {
+          document.getElementById('loading-overlay').classList.remove('active');
+          return;
+        }
+
+        document.getElementById('loading-overlay').classList.remove('active');
+
+        // Calculate score
+        const correctCount = state.sessionDetails.filter(d => d.isCorrect).length;
+        const totalScore = correctCount * POINTS_PER_ROUND;
+
+        // Save session
+        const data = load();
+        const session = {
+          id: 'sess-' + Date.now(),
+          date: new Date().toISOString(),
+          totalScore: totalScore,
+          details: state.sessionDetails
+        };
+        data.sessions.push(session);
+        save(data);
+
+        // Render result
+        renderResult(session);
+        switchPhase('result');
+      }, 800);
+    }
+
+    /* ===== RESULT RENDERING ===== */
+    function renderResult(session) {
+      // Score
+      document.getElementById('result-score').textContent = session.totalScore;
+
+      // Weakness analysis: group by intervalName
+      const grouped = {};
+      session.details.forEach(d => {
+        if (!grouped[d.intervalName]) {
+          grouped[d.intervalName] = { total: 0, correct: 0, tendencies: [] };
+        }
+        grouped[d.intervalName].total++;
+        if (d.isCorrect) grouped[d.intervalName].correct++;
+        if (d.tendency !== 'perfect') grouped[d.intervalName].tendencies.push(d.tendency);
+      });
+
+      const list = document.getElementById('weakness-list');
+      while (list.firstChild) list.removeChild(list.firstChild);
+      let worstInterval = null;
+      let worstRate = 101;
+
+      Object.keys(grouped).forEach(name => {
+        const g = grouped[name];
+        const rate = Math.round((g.correct / g.total) * 100);
+
+        if (rate < worstRate) {
+          worstRate = rate;
+          worstInterval = name;
+        }
+
+        const colorClass = rate >= 80 ? 'good' : rate >= 50 ? 'warn' : 'bad';
+        const mainTendency = g.tendencies.length > 0
+          ? g.tendencies.sort((a, b) =>
+            g.tendencies.filter(v => v === b).length - g.tendencies.filter(v => v === a).length
+          )[0]
+          : null;
+
+        const item = document.createElement('div');
+        item.classList.add('weakness-item');
+
+        const nameSpan = document.createElement('span');
+        nameSpan.classList.add('interval-name');
+        nameSpan.textContent = name;
+
+        if (mainTendency === 'flat' || mainTendency === 'sharp') {
+          const badge = document.createElement('span');
+          badge.classList.add('tendency-badge', mainTendency === 'flat' ? 'flat-tendency' : 'sharp-tendency');
+          badge.textContent = mainTendency.toUpperCase();
+          nameSpan.appendChild(badge);
+        }
+
+        const accSpan = document.createElement('span');
+        accSpan.classList.add('accuracy', colorClass);
+        accSpan.textContent = rate + '%';
+
+        item.appendChild(nameSpan);
+        item.appendChild(accSpan);
+        list.appendChild(item);
+      });
+
+      // Summary text
+      const summaryEl = document.getElementById('result-summary');
+      if (worstInterval && worstRate < 80) {
+        const worstData = grouped[worstInterval];
+        const mainT = worstData.tendencies.length > 0 ? worstData.tendencies[0] : 'flat';
+        summaryEl.textContent = `${worstInterval} の跳躍で ${mainT === 'flat' ? 'Flat' : 'Sharp'} する傾向があります。このパターンを重点的に練習しましょう。`;
+      } else {
+        summaryEl.textContent = 'すべての音程跳躍で高い精度を維持しています。素晴らしいピッチコントロールです。';
+      }
+
+      // Re-enable retry
+      document.getElementById('btn-retry').disabled = false;
+    }
+
+    /* ===== S03 HANDLERS ===== */
+    function handleRetry() {
+      const btn = document.getElementById('btn-retry');
+      btn.disabled = true;
+      state.round = 0;
+      state.sessionDetails = [];
+      switchPhase('drill');
+      startCountdown();
+    }
+
+    function handleHome() {
+      stopMetronome();
+      if (state.turnTimerId) { clearTimeout(state.turnTimerId); state.turnTimerId = null; }
+      document.getElementById('btn-start').disabled = false;
+      switchPhase('title');
+    }
+
+    function handleWeaknessMode() {
+      showToast('準備中：弱点特訓モードへ移行します');
+    }
+
+    /* ===== INIT ===== */
+    document.addEventListener('DOMContentLoaded', () => {
+      switchPhase('title');
+    });
+  </script>
+
+</body>
+
+</html>
